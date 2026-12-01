@@ -1,0 +1,59 @@
+<script>
+    // Pedir la cantidad de registros de temperatura
+    let n = Number(prompt("Ingrese la cantidad de registros de temperatura:"));
+
+    // Inicializar contadores y acumuladores
+    let congelante = 0;
+    let frio = 0;
+    let templado = 0;
+    let caluroso = 0;
+    let peligroso = 0;
+    let extremas = 0;
+    let suma = 0;
+
+    // Ciclo repetitivo para leer y clasificar cada temperatura
+    for (let i = 1; i <= n; i++) {
+      let temp = Number(prompt("Ingrese la temperatura #" + i + " (en °C):"));
+      suma = suma + temp;
+
+      // Condiciones anidadas para clasificar
+      if (temp < 0) {
+        congelante = congelante + 1;
+        extremas = extremas + 1;
+      } else {
+        if (temp <= 15) {
+          frio = frio + 1;
+        } else {
+          if (temp <= 30) {
+            templado = templado + 1;
+          } else {
+            if (temp <= 40) {
+              caluroso = caluroso + 1;
+            } else {
+              peligroso = peligroso + 1;
+              extremas = extremas + 1;
+            }
+          }
+        }
+      }
+    }
+
+    // Calcular el promedio total
+    let promedio = suma / n;
+
+    // Condición compuesta para verificar si está fuera del rango templado
+    let estado = "";
+    if (promedio < 16 || promedio > 30) {
+      estado = "Fuera del rango templado";
+    } else {
+      estado = "Dentro del rango templado";
+    }
+
+    // Mostrar resultados
+    alert(
+      "Congelante: " + congelante + ", Frio: " + frio + ", Templado: " + templado + ", Caluroso: " + caluroso + ", Peligroso: " + peligroso + "\n" +
+      "Temperaturas extremas: " + extremas + "\n" +
+      "Promedio = " + promedio + "\n" +
+      "Estado: " + estado
+    );
+</script>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 4 - Análisis de números especiales</title>
+</head>
+<body>
+  <h2>Ejercicio 4: Análisis de números especiales</h2>
+  <button onclick="analizarNumerosEspeciales()">Ingresar N números</button>
+  <p id="mensajePantalla" style="white-space: pre-line;"></p>
+
+  <script>
+    function analizarNumerosEspeciales() {
+      const elementoSalida = document.getElementById("mensajePantalla");
+
+      // 1. Entrada y validación de N
+      const datoN = prompt("¿Cuántos números (distintos de 0) desea ingresar? (N):");
+      const cantidadN = parseInt(datoN, 10);
+
+      if (isNaN(cantidadN) || cantidadN <= 0) {
+        elementoSalida.textContent = "Ingrese un número entero positivo N mayor que 0.";
+        return;
+      }
+
+      // 2. Variables de proceso y salida
+      let contador = 1;
+      let sumaPositivosPares = 0;
+      let sumaNegativosMult3 = 0;
+      let conteoImparesMult5 = 0;
+      let especialesLista = [];
+
+      while (contador <= cantidadN) {
+        const datoNum = prompt(`Ingrese el número ${contador} de ${cantidadN} (distinto de 0):`);
+        const numeroActual = parseInt(datoNum, 10);
+
+        // Validar que sea entero y distinto de 0
+        if (isNaN(numeroActual) || numeroActual === 0) {
+          alert("Debe ingresar un número entero distinto de 0.");
+          continue;
+        }
+
+        // Condiciones lógicas con Y (&&)
+        const esPositivoPar = (numeroActual > 0) && (numeroActual % 2 === 0);
+        const esNegativoMult3 = (numeroActual < 0) && (numeroActual % 3 === 0);
+        const esImparMult5 = (numeroActual % 2 !== 0) && (numeroActual % 5 === 0);
+
+        let condicionesCumplidas = 0;
+        if (esPositivoPar) {
+          condicionesCumplidas = condicionesCumplidas + 1;
+        }
+        if (esNegativoMult3) {
+          condicionesCumplidas = condicionesCumplidas + 1;
+        }
+        if (esImparMult5) {
+          condicionesCumplidas = condicionesCumplidas + 1;
+        }
+
+        // Condicionales anidados y uso de O (||) para verificar si es especial
+        if (condicionesCumplidas > 1 || (esNegativoMult3 && esImparMult5)) {
+          especialesLista.push(`${numeroActual} (Número especial)`);
+        }
+
+        if (esPositivoPar || esNegativoMult3 || esImparMult5) {
+          if (esPositivoPar) {
+            sumaPositivosPares = sumaPositivosPares + numeroActual;
+          }
+          if (esNegativoMult3) {
+            sumaNegativosMult3 = sumaNegativosMult3 + numeroActual;
+          }
+          if (esImparMult5) {
+            conteoImparesMult5 = conteoImparesMult5 + 1;
+          }
+        }
+
+        contador = contador + 1;
+      }
+
+      // 3. Salida de resultados
+      const textoEspeciales = especialesLista.length > 0 ? especialesLista.join(", ") : "Ninguno";
+      const resultadoTexto =
+        `Positivos Pares: ${sumaPositivosPares}\n` +
+        `Negativos x3: ${sumaNegativosMult3}\n` +
+        `Impares x5: ${conteoImparesMult5}\n` +
+        `Especiales: ${textoEspeciales}`;
+
+      elementoSalida.textContent = resultadoTexto;
+    }
+  </script>
+</body>
+</html>

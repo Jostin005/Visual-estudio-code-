@@ -1,0 +1,18 @@
+<script>
+    // Algoritmo para determinar si un número es perfecto
+    let sum=0;
+    // Solicitar al usuario que ingrese un número entero positivo
+    let num = Number(prompt("Ingrese un número entero positivo:"));
+    //Revisa del 1 hasta el número ingresado para encontrar sus divisores
+    for (let i = 1; i <= num-1; i++) {
+       if (num % i === 0) {
+        sum = sum + i;
+       }
+    }
+    // Compara la suma de los divisores con el número ingresado para determinar si es perfecto
+    if (sum === num) {
+        alert ("El número " + num + " es un número perfecto");
+    } else {
+      alert ("El número " + num + " no es un número perfecto"); 
+    }
+</script>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 2 - Control de edades</title>
+</head>
+<body>
+  <h2>Ejercicio 12: Control de edades con estadísticas</h2>
+  <button onclick="controlarEdades()">Ingresar edades</button>
+  <p id="mensajePantalla"></p>
+
+  <script>
+    function controlarEdades() {
+      const elementoSalida = document.getElementById("mensajePantalla");
+
+      // 1. Leer cuántas edades se van a ingresar
+      const numero = parseInt(prompt("¿Cuántas edades desea ingresar?"), 10);
+
+      // 2. Validar que numero sea un entero positivo
+      if (isNaN(numero) || numero <= 0) {
+        elementoSalida.textContent = "Ingrese un número entero positivo mayor que 0.";
+        return;
+      }
+
+      // 3. Variables del proceso
+      let contador = 1;
+      let edad = 0;
+      let ninos = 0;
+      let adolescentes = 0;
+      let adultos = 0;
+      let adultos_mayores = 0;
+      let menores = 0;
+      let porcentaje = 0;
+      let mensaje = "";
+
+      // 4. Ciclo while para pedir las edades
+      while (contador <= numero) {
+        edad = parseInt(prompt("Ingrese la edad " + contador + ":"), 10);
+
+        // 5. Validar la edad: si es menor que 1 o mayor que 120, se vuelve a pedir
+        while (isNaN(edad) || edad < 1 || edad > 120) {
+          edad = parseInt(prompt("Edad no válida. Ingrese una edad entre 1 y 120:"), 10);
+        }
+
+        // 6. Clasificar la edad con condiciones anidadas
+        if (edad < 18) {
+          if (edad < 12) {
+            ninos = ninos + 1;
+            mensaje = mensaje + "Edad " + edad + ": Niño";
+          } else {
+            adolescentes = adolescentes + 1;
+            mensaje = mensaje + "Edad " + edad + ": Adolescente";
+          }
+        } else {
+          if (edad < 60) {
+            adultos = adultos + 1;
+            mensaje = mensaje + "Edad " + edad + ": Adulto";
+          } else {
+            adultos_mayores = adultos_mayores + 1;
+            mensaje = mensaje + "Edad " + edad + ": Adulto Mayor";
+          }
+        }
+
+        // 7. Si es mayor de 100, agregar el mensaje especial
+        if (edad > 100) {
+          mensaje = mensaje + " - Edad fuera de rango común";
+        }
+
+        mensaje = mensaje + "<br>";
+        contador = contador + 1;
+      }
+
+      // 8. Calcular el porcentaje de adultos y los menores
+      porcentaje = (adultos * 100) / numero;
+      porcentaje = Math.floor(porcentaje * 10) / 10;
+      menores = ninos + adolescentes;
+
+      // 9. Mostrar el resultado final
+      mensaje = mensaje + "<br>" +
+        `Niños: ${ninos}, Adolescentes: ${adolescentes}, Adultos: ${adultos}, Adultos Mayores: ${adultos_mayores}<br>` +
+        `Porcentaje de adultos = ${porcentaje} %<br>`;
+
+      if (menores > adultos) {
+        mensaje = mensaje + "Más menores que adultos: Sí";
+      } else {
+        mensaje = mensaje + "Más menores que adultos: No";
+      }
+
+      elementoSalida.innerHTML = mensaje;
+    }
+  </script>
+</body>
+</html>

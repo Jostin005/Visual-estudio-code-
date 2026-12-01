@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio - Multiplicación con sumas sucesivas</title>
+</head>
+<body>
+  <h2>Ejercicio 10: Multiplicación de dos valores usando sumas sucesivas</h2>
+  <button onclick="multiplicarConSumas()">Ingresar valores</button>
+  <p id="mensajePantalla"></p>
+
+  <script>
+    function multiplicarConSumas() {
+      const elementoSalida = document.getElementById("mensajePantalla");
+
+      // 1. Leer los dos valores ingresados por el usuario
+      const primer = parseInt(prompt("Ingrese el primer valor:"), 10);
+      const segundov = parseInt(prompt("Ingrese el segundo valor:"), 10);
+
+      // 2. Validar que sean números enteros positivos
+      if (isNaN(primer) || isNaN(segundov) || primer <= 0 || segundov <= 0) {
+        elementoSalida.textContent = "Ingrese solo números enteros positivos mayores que 0.";
+        return;
+      }
+
+      // 3. Variables del proceso
+      let contador = 1;
+      let suma_sucesiva = 0;
+      let producto = 0;
+      let texto = "";
+
+      // 4. Sumar el primer valor tantas veces como indique el segundo
+      while (contador <= segundov) {
+        suma_sucesiva = suma_sucesiva + primer;
+
+        // 5. Ir armando el texto de las sumas (4 + 4 + 4...)
+        if (contador === 1) {
+          texto = texto + primer;
+        } else {
+          texto = texto + " + " + primer;
+        }
+
+        contador = contador + 1;
+      }
+
+      // 6. Calcular el producto directo
+      producto = primer * segundov;
+
+      // 7. Mostrar el resultado final con los valores reemplazados
+      elementoSalida.innerHTML =
+        `Producto = ${primer} * ${segundov}<br>` +
+        `Producto: ${producto}<br><br>` +
+        `Suma sucesiva = ${texto}<br>` +
+        `Suma: ${suma_sucesiva}`;
+    }
+  </script>
+</body>
+</html>

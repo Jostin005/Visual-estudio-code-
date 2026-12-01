@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 2 - Sucesión de Fibonacci</title>
+</head>
+<body>
+  <h2>Ejercicio 2: 100 primeros números de Fibonacci</h2>
+  <button onclick="generarFibonacci()">Mostrar los 100 primeros</button>
+  <p id="mensajePantalla" style="word-wrap: break-word;"></p>
+
+  <script>
+    function generarFibonacci() {
+      const elementoSalida = document.getElementById("mensajePantalla");
+
+      // Variables de proceso
+      const limite = 100;
+      let contador = 1;
+      let a1 = 1n;
+      let a2 = 1n;
+      let siguiente = 0n;
+
+      // Variable de salida
+      let serieFibonacci = "";
+
+      // Ciclo para generar los 100 primeros términos
+      while (contador <= limite) {
+        if (contador === 1) {
+          serieFibonacci += `${a1}`;
+        } else if (contador === 2) {
+          serieFibonacci += `, ${a2}`;
+        } else {
+          siguiente = a1 + a2;
+          serieFibonacci += `, ${siguiente}`;
+          a1 = a2;
+          a2 = siguiente;
+        }
+
+        contador = contador + 1;
+      }
+
+      elementoSalida.textContent = serieFibonacci;
+    }
+  </script>
+</body>
+</html>

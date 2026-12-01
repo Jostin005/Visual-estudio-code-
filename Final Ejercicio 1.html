@@ -1,0 +1,71 @@
+<script>
+  // Inicio
+  let n = 0;
+  let num = 0;
+  let cont = 1;
+  let sumaPosPares = 0;
+  let sumaNegImp = 0;
+  let mult3o5 = 0;
+  let cantPos = 0;
+  let cantNeg = 0;
+  let comparacion = "";
+
+  // Validar que N sea mayor a 0
+  n = parseInt(prompt("Ingrese la cantidad N de números enteros (mayor a 0):"));
+
+  while (n <= 0 || isNaN(n)) {
+    alert("Error: N debe ser un número entero mayor a 0.");
+    n = parseInt(prompt("Ingrese nuevamente la cantidad N de números enteros:"));
+  }
+
+  // Ciclo para leer y clasificar N números
+  while (cont <= n) {
+    num = parseInt(prompt("Ingrese el número entero #" + cont + ":"));
+
+    // Condición anidada para clasificar positivos y negativos
+    if (num > 0) {
+      cantPos = cantPos + 1;
+      // Condición compuesta: positivo y par
+      if (num > 0 && num % 2 === 0) {
+        sumaPosPares = sumaPosPares + num;
+      }
+    } else {
+      if (num < 0) {
+        cantNeg = cantNeg + 1;
+        // Condición compuesta: negativo e impar
+        if (num < 0 && num % 2 !== 0) {
+          sumaNegImp = sumaNegImp + num;
+        }
+      }
+    }
+
+    // Condición compuesta: múltiplo de 3 o 5
+    if (num % 3 === 0 || num % 5 === 0) {
+      mult3o5 = mult3o5 + 1;
+    }
+
+    cont = cont + 1;
+  }
+
+  // Comparar total de positivos vs negativos
+  if (cantPos > cantNeg) {
+    comparacion = "El total de positivos (" + cantPos + ") es MAYOR al total de negativos (" + cantNeg + ").";
+  } else if (cantPos < cantNeg) {
+    comparacion = "El total de positivos (" + cantPos + ") es MENOR al total de negativos (" + cantNeg + ").";
+  } else {
+    comparacion = "El total de positivos (" + cantPos + ") es IGUAL al total de negativos (" + cantNeg + ").";
+  }
+
+  // Salida de resultados
+  alert(
+    "Suma positivos pares = " + sumaPosPares +
+    "\nSuma negativos impares = " + sumaNegImp +
+    "\nMúltiplos de 3 o 5 = " + mult3o5 +
+    "\n" + comparacion
+  );
+
+  console.log("Suma positivos pares =", sumaPosPares);
+  console.log("Suma negativos impares =", sumaNegImp);
+  console.log("Múltiplos de 3 o 5 =", mult3o5);
+  console.log(comparacion);
+</script>

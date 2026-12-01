@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejercicio 8</title>
+</head>
+<body>
+  <h2>Ejercicio 8: Los 10 primeros primos y cuántos hay entre [1 - 10] y [15 - 25]</h2>
+
+  <!-- Botón que ejecuta la función al darle clic -->
+  <button onclick="mostrarResultado()">Mostrar resultado</button>
+
+  <!-- Aquí se escribe el resultado -->
+  <p id="mensajePantalla"></p>
+
+  <script>
+    // Función que revisa si un número es primo usando while
+    function esPrimo(n) {
+      if (n < 2) return false;
+      let divisor = 2;
+      while (divisor * divisor <= n) {
+        if (n % divisor === 0) return false;
+        divisor++;
+      }
+      return true;
+    }
+
+    function mostrarResultado() {
+      // ---------- Variables ----------
+      let numero = 2;          // empiezo desde el 2, el primer primo
+      let encontrados = 0;     // cuántos primos llevo
+      let primos = "";         // texto con los 10 primeros primos
+      let rango1 = "";         // texto con los primos entre 1 y 10
+      let rango2 = "";         // texto con los primos entre 15 y 25
+      let cant1 = 0;           // cantidad en [1 - 10]
+      let cant2 = 0;           // cantidad en [15 - 25]
+
+      // ---------- Ciclo: se repite hasta tener 10 primos ----------
+      while (encontrados < 10) {
+        if (esPrimo(numero)) {
+          primos += numero + ", ";
+          encontrados++;
+
+          // ¿está entre 1 y 10?
+          if (numero >= 1 && numero <= 10) {
+            rango1 += numero + ", ";
+            cant1++;
+          }
+          // ¿está entre 15 y 25?
+          if (numero >= 15 && numero <= 25) {
+            rango2 += numero + ", ";
+            cant2++;
+          }
+        }
+        numero++;   // paso al siguiente número
+      }
+
+      // slice(0, -2) quita la última coma y el espacio sobrantes
+      primos = primos.slice(0, -2);
+      rango1 = rango1.slice(0, -2);
+      rango2 = rango2.slice(0, -2);
+
+      // ---------- Mostrar el resultado en pantalla ----------
+      document.getElementById("mensajePantalla").textContent =
+        "10 primeros primos: " + primos +
+        ". Primos entre [1 - 10]: " + rango1 + " => Cantidad: " + cant1 +
+        ". Primos entre [15 - 25]: " + rango2 + " => Cantidad: " + cant2;
+    }
+  </script>
+</body>
+</html>

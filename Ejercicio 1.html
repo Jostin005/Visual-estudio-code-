@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Configuración básica del documento y título de la pestaña -->
+  <meta charset="UTF-8">
+  <title>Ejercicio 1 - Número Primo</title>
+</head>
+<body>
+  <!-- Interfaz visible: título, botón de acción y párrafo para el resultado -->
+  <h2>Ejercicio 1: Verificar si un número es primo</h2>
+  <button onclick="comprobarNumeroPrimo()">Ingresar número</button>
+  <p id="mensajePantalla"></p>
+
+  <script>
+    function comprobarNumeroPrimo() {
+      // Solicita el dato al usuario, lo convierte a entero y obtiene el elemento de salida
+      const datoUsuario = prompt("Ingrese un número entero positivo N:");
+      const numeroIngresado = parseInt(datoUsuario, 10);
+      const elementoSalida = document.getElementById("mensajePantalla");
+
+      // Valida que sea un número entero positivo mayor que 0
+      if (isNaN(numeroIngresado) || numeroIngresado <= 0) {
+        elementoSalida.textContent = "Ingrese un número entero positivo mayor que 0.";
+        return;
+      }
+
+      // Caso especial: 1 no es primo porque un número primo debe ser mayor que 1
+      if (numeroIngresado === 1) {
+        elementoSalida.textContent = "El número 1 NO es primo.";
+        return;
+      }
+
+      // Inicializa las variables del ciclo while: divisor actual y contador de divisores
+      let posibleDivisor = 1;
+      let cantidadDivisores = 0;
+
+      // Recorre los números desde 1 hasta numeroIngresado buscando divisores exactos
+      while (posibleDivisor <= numeroIngresado) {
+        if (numeroIngresado % posibleDivisor === 0) {
+          cantidadDivisores = cantidadDivisores + 1;
+        }
+        posibleDivisor = posibleDivisor + 1; // Avanza para evitar un ciclo infinito
+      }
+
+      // Determina si es primo (exactamente 2 divisores: 1 y él mismo) y muestra el mensaje
+      let resultadoTexto = "";
+      if (cantidadDivisores === 2) {
+        resultadoTexto = `El número ${numeroIngresado} es PRIMO.`;
+      } else {
+        resultadoTexto = `El número ${numeroIngresado} NO es primo.`;
+      }
+
+      elementoSalida.textContent = resultadoTexto;
+    }
+  </script>
+</body>
+</html>

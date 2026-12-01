@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio - Producto y potencia sucesivos</title>
+</head>
+<body>
+  <h2>Ejercicio 12: Producto y potencia usando suma y multiplicación sucesiva</h2>
+  <button onclick="calcularProductoPotencia()">Ingresar valores</button>
+  <p id="mensajePantalla"></p>
+
+  <script>
+    function calcularProductoPotencia() {
+      const elementoSalida = document.getElementById("mensajePantalla");
+
+      // 1. Leer los dos números enteros ingresados por el usuario
+      const numero1 = parseInt(prompt("Ingrese el primer número:"), 10);
+      const numero2 = parseInt(prompt("Ingrese el segundo número:"), 10);
+
+      // 2. Validar que sean números enteros positivos
+      if (isNaN(numero1) || isNaN(numero2) || numero1 <= 0 || numero2 <= 0) {
+        elementoSalida.textContent = "Ingrese solo números enteros positivos mayores que 0.";
+        return;
+      }
+
+      // 3. Variables del proceso
+      let contador = 1;
+      let suma = 0;
+      let multiplicacion = 1;
+      let producto = 0;
+      let potencia = 0;
+      let texto1 = "";
+      let texto2 = "";
+
+      // 4. Producto con sumas sucesivas: se suma numero1, numero2 veces
+      while (contador <= numero2) {
+        suma = suma + numero1;
+
+        if (contador === 1) {
+          texto1 = texto1 + numero1;
+        } else {
+          texto1 = texto1 + " + " + numero1;
+        }
+
+        contador = contador + 1;
+      }
+
+      // 5. Reiniciar el contador para el siguiente ciclo
+      contador = 1;
+
+      // 6. Potencia con multiplicaciones sucesivas: se multiplica numero1, numero2 veces
+      while (contador <= numero2) {
+        multiplicacion = multiplicacion * numero1;
+
+        if (contador === 1) {
+          texto2 = texto2 + numero1;
+        } else {
+          texto2 = texto2 + " * " + numero1;
+        }
+
+        contador = contador + 1;
+      }
+
+      // 7. Calcular el producto y la potencia directos
+      producto = numero1 * numero2;
+      potencia = numero1 ** numero2;
+
+      // 8. Mostrar el resultado final con los valores reemplazados
+      elementoSalida.innerHTML =
+        `Producto = ${numero1} * ${numero2}<br>` +
+        `Producto: ${producto}<br><br>` +
+        `Suma sucesiva = ${texto1}<br>` +
+        `Suma sucesiva: ${suma}<br><br>` +
+        `Potencia = ${numero1} ^ ${numero2}<br>` +
+        `Potencia: ${potencia}<br><br>` +
+        `Multiplicación sucesiva = ${texto2}<br>` +
+        `Multiplicación sucesiva: ${multiplicacion}`;
+    }
+  </script>
+</body>
+</html>

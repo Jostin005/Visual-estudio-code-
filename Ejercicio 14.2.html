@@ -1,0 +1,15 @@
+<script>
+    // Algoritmo para determinar los primeros 4 números perfectos
+    let contador = 0, num = 2, perfect = 0;
+    // Repite el proceso hasta encontrar los primeros 4 números perfectos
+    while (contador < 4) {
+        perfect = 2 ** (num - 1) * (2 ** num - 1);
+        document.write("#" +perfect + "<br>");
+        if (num % 2 === 0) {
+            num = num + 1
+        } else {
+            num = num + 2 
+        }
+        contador++;
+    }
+</script>

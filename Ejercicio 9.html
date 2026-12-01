@@ -1,0 +1,31 @@
+<script>
+  // Inicio
+  let NombreV = "";
+  let SueldoB = 0;
+  let Venta1 = 0;
+  let venta2 = 0;
+  let Venta3 = 0;
+  let Comision = 0;
+  let SueldoTotal = 0;
+
+  // Escribir y Leer
+  NombreV = prompt("Ingrese el nombre del vendedor:");
+  SueldoB = parseFloat(prompt("Ingrese Sueldo Básico:"));
+  Venta1 = parseFloat(prompt("Ingrese el monto de la Venta 1:"));
+  venta2 = parseFloat(prompt("Ingrese el monto de la Venta 2:"));
+  Venta3 = parseFloat(prompt("Ingrese el monto de la Venta 3:"));
+
+  // Procesos
+  Comision = (Venta1 + venta2 + Venta3) * 0.10;
+  SueldoTotal = SueldoB + Comision;
+
+  // Salida
+  alert(
+    "Empleado: " + NombreV +
+    "\nValor en comisiones: $" + Comision +
+    "\nEl sueldo total a recibir es de: $" + SueldoTotal
+  );
+  console.log("Empleado:", NombreV);
+  console.log("Valor en comisiones: $", Comision);
+  console.log("El sueldo total a recibir es de: $", SueldoTotal);
+</script>

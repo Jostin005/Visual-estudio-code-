@@ -1,0 +1,19 @@
+<script>
+  // Inicio
+  let Cfact = 0;
+  let contador = 1;
+  let formula = 1;
+
+  // Escribir y Leer
+  Cfact = parseInt(prompt("Ingrese el numero para conocer su factorial:"));
+
+  // Mientras contador <= Cfact Hacer
+  while (contador <= Cfact) {
+    formula = formula * contador;
+    contador = contador + 1;
+  } // FinMientras
+
+  // Escribir formula
+  alert("El factorial de " + Cfact + " es: " + formula);
+  console.log(formula);
+</script>

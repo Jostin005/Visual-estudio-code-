@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio - Fibonacci y números primos</title>
+</head>
+<body>
+  <h2>Ejercicio 6:Los 10 primeros números Fibonacci y cuántos son primos</h2>
+  <button onclick="mostrarFibonacci()">Mostrar resultado</button>
+  <p id="mensajePantalla"></p>
+
+  <script>
+    function mostrarFibonacci() {
+      const elementoSalida = document.getElementById("mensajePantalla");
+
+      // 1. Variables del proceso
+      let a = 0;
+      let b = 1;
+      let c = 0;
+      let i = 1;
+      let j = 1;
+      let divisores = 0;
+      let cantidad = 0;
+      let serie = "";
+      let primos = "";
+
+      // 2. Ciclo while para generar los 10 números Fibonacci
+      while (i <= 10) {
+
+        // 3. Contar los divisores del número b
+        j = 1;
+        divisores = 0;
+        while (j <= b) 
+        {
+          if (b % j === 0) {
+            divisores = divisores + 1;
+          }
+          j = j + 1;
+        }
+
+        // 4. Si tiene exactamente 2 divisores, es primo
+        if (divisores === 2) {
+          cantidad = cantidad + 1;
+          primos = primos + b + ", ";
+        }
+
+        // 5. Guardar el número en la serie
+        serie = serie + b + ", ";
+
+        // 6. Calcular el siguiente número Fibonacci
+        c = a + b;
+        a = b;
+        b = c;
+        i = i + 1;
+      }
+
+      // 7. Quitar la última coma y mostrar el resultado
+      serie = serie.slice(0, -2);
+      primos = primos.slice(0, -2);
+
+      elementoSalida.textContent =
+        `Serie Fibonacci: ${serie}. Números primos: ${primos} => Cantidad: ${cantidad}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<script>
+  // Inicio
+  let A = 0;
+  let Resultado = 1;
+  let B = 0;
+  let contador = 1;
+  let exponenteAbs = 0;
+
+  // Escribir y Leer
+  A = parseFloat(prompt("Ingrese base A:"));
+  B = parseInt(prompt("Ingrese exponente B entero:"));
+
+  // Si B == 0 Entonces
+  if (B === 0) {
+    alert("Como la base está potenciada por 0, el resultado es: 1");
+    console.log(1);
+  } else {
+    // Valor absoluto del exponente
+    if (B < 0) {
+      exponenteAbs = B * -1;
+    } else {
+      exponenteAbs = B;
+    }
+
+    // Mientras contador <= exponenteAbs Hacer
+    while (contador <= exponenteAbs) {
+      Resultado = Resultado * A;
+      contador = contador + 1;
+    }
+
+    // Ajuste si el exponente original era negativo
+    if (B < 0) {
+      if (A === 0) {
+        alert("No se puede dividir entre cero");
+        Resultado = 0;
+      } else {
+        Resultado = 1 / Resultado;
+      }
+    }
+
+    // Escribir resultado
+    alert("El resultado es: " + Resultado);
+    console.log(Resultado);
+  }
+</script>

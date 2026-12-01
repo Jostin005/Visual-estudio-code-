@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejercicio 7</title>
+</head>
+<body>
+  <h2>Ejercicio 7: Primos de los 10 primeros Fibonacci, su suma y promedio</h2>
+
+  <!-- Botón que ejecuta la función al darle clic -->
+  <button onclick="mostrarResultado()">Mostrar resultado</button>
+
+  <!-- Aquí se escribe el resultado -->
+  <p id="mensajePantalla"></p>
+
+  <script>
+    // Función que revisa si un número es primo usando while
+    function esPrimo(n) {
+      if (n < 2) return false;            // 0 y 1 no son primos
+      let divisor = 2;
+      while (divisor * divisor <= n) {    // solo se prueba hasta la raíz de n
+        if (n % divisor === 0) return false;
+        divisor++;
+      }
+      return true;
+    }
+
+    function mostrarResultado() {
+      // ---------- Variables ----------
+      let a = 0;            // término anterior
+      let b = 1;            // término actual
+      let i = 1;            // contador de vueltas
+      let serie = "";       // texto con la serie Fibonacci
+      let primos = "";      // texto con los primos encontrados
+      let suma = 0;         // suma de los primos
+      let cantidad = 0;     // cuántos primos hay
+      let promedio = 0;
+
+      // ---------- Ciclo: genera los 10 primeros Fibonacci ----------
+      while (i <= 10) {
+        serie += b + ", ";          // guardo el número en la serie
+
+        if (esPrimo(b)) {           // si es primo, lo guardo y lo sumo
+          primos += b + ", ";
+          suma += b;
+          cantidad++;
+        }
+
+        let siguiente = a + b;      // el que sigue es la suma de los dos anteriores
+        a = b;
+        b = siguiente;
+        i++;
+      }
+
+      // Promedio (se evita dividir para 0)
+      if (cantidad > 0) {
+        promedio = suma / cantidad;
+      }
+
+      // slice(0, -2) quita la última coma y el espacio sobrantes
+      serie = serie.slice(0, -2);
+      primos = primos.slice(0, -2);
+
+      // ---------- Mostrar el resultado en pantalla ----------
+      document.getElementById("mensajePantalla").textContent =
+        "Serie Fibonacci: " + serie + ". Números primos: " + primos +
+        " => Suma: " + suma + ". Promedio: " + suma + " / " + cantidad + " = " + promedio;
+    }
+  </script>
+</body>
+</html>

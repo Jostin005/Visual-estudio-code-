@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejercicio 3</title>
+</head>
+<body>
+  <h2>Ejercicio 3: Promedio con control de notas extremas</h2>
+  <p>Presiona el botón e ingresa las notas (0 a 20) en las ventanas que aparecen.</p>
+
+  <!-- Botón que ejecuta la función al darle clic -->
+  <button onclick="mostrarResultado()">Mostrar resultado</button>
+
+  <!-- Aquí se escribe el resultado -->
+  <p id="mensajePantalla"></p>
+
+  <script>
+    function mostrarResultado() {
+      // ---------- Se pide N y se valida que sea mayor a 0 ----------
+      let entradaN = prompt("¿Cuántas calificaciones vas a ingresar?");
+      if (entradaN === null) { return; }          // si cancela, no hace nada
+      let n = parseInt(entradaN);
+      while (isNaN(n) || n <= 0) {
+        entradaN = prompt("N debe ser mayor a 0. Ingresa de nuevo:");
+        if (entradaN === null) { return; }
+        n = parseInt(entradaN);
+      }
+
+      // ---------- Variables ----------
+      let i = 1;              // número de nota que se está pidiendo
+      let suma = 0;           // suma de todas las notas
+      let sumaAprob = 0;      // suma de las notas aprobadas (>= 14)
+      let contAprob = 0;      // cuántas notas aprobaron
+      let sumaReprob = 0;     // suma de las notas reprobadas (< 14)
+      let contReprob = 0;     // cuántas notas reprobaron
+      let mayor = 0;          // nota más alta
+      let menor = 0;          // nota más baja
+      let promGeneral = 0;
+      let promAprob = 0;
+      let promReprob = 0;
+      let resultado = "";
+
+      // ---------- Ciclo: se repite hasta tener las N notas válidas ----------
+      while (i <= n) {
+        let entrada = prompt("Ingresa la nota " + i + " (0 - 20):");
+        if (entrada === null) { return; }
+        let nota = parseFloat(entrada);
+
+        // Condición compuesta: nota fuera de rango (o no es número)
+        if (isNaN(nota) || (nota < 0) || (nota > 20)) {
+          alert("Nota fuera de rango, ingrésala otra vez.");
+          // no se aumenta i, así que se vuelve a pedir la misma nota
+        } else {
+          suma += nota;
+
+          // Condición anidada: mayor y menor
+          if (i === 1) {
+            mayor = nota;     // la primera nota es mayor y menor a la vez
+            menor = nota;
+          } else {
+            if (nota > mayor) {
+              mayor = nota;
+            }
+            if (nota < menor) {
+              menor = nota;
+            }
+          }
+
+          // Condición anidada: clasificar en aprobado o reprobado
+          if (nota >= 14) {
+            sumaAprob += nota;
+            contAprob++;
+          } else {
+            sumaReprob += nota;
+            contReprob++;
+          }
+          i++;   // solo se pasa a la siguiente nota si la actual fue válida
+        }
+      }
+
+      // ---------- Promedios (se evita dividir para 0) ----------
+      promGeneral = suma / n;
+      if (contAprob > 0) {
+        promAprob = sumaAprob / contAprob;
+      }
+      if (contReprob > 0) {
+        promReprob = sumaReprob / contReprob;
+      }
+
+      // ---------- Más del 70% aprobó? ----------
+      let porcentaje = (contAprob / n) * 100;
+      if (porcentaje > 70) {
+        resultado = "Excelente rendimiento";
+      } else {
+        resultado = "Debe mejorar";
+      }
+
+      // ---------- Mostrar el resultado en pantalla ----------
+      document.getElementById("mensajePantalla").textContent =
+        "Promedio general: " + promGeneral.toFixed(2) +
+        ". Promedio aprobados: " + promAprob.toFixed(2) +
+        ". Promedio reprobados: " + promReprob.toFixed(2) +
+        ". Mayor: " + mayor + ", Menor: " + menor +
+        ". Aprobaron: " + porcentaje.toFixed(1) + "%. Resultado: " + resultado;
+    }
+  </script>
+</body>
+</html>

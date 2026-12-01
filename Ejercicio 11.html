@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejercicio 11</title>
+</head>
+<body>
+  <h2>Ejercicio 11: Máximo y mínimo de los valores ingresados</h2>
+  <p>Presiona el botón, ingresa los valores en las ventanas y escribe "s" para salir.</p>
+
+  <!-- Botón que ejecuta la función al darle clic -->
+  <button onclick="mostrarResultado()">Mostrar resultado</button>
+
+  <!-- Aquí se escribe el resultado -->
+  <p id="mensajePantalla"></p>
+
+  <script>
+    function mostrarResultado() {
+      // ---------- Variables ----------
+      let maximo = 0;
+      let minimo = 0;
+      let cantidad = 0;      // cuántos valores válidos se ingresaron
+      let valores = "";      // texto con los valores ingresados
+
+      // Primera lectura antes de entrar al ciclo
+      let entrada = prompt("Ingresa un valor (o 's' para salir):");
+
+      // ---------- Ciclo: se repite hasta que escriba "s" (o cancele) ----------
+      while (entrada !== null && entrada.trim().toLowerCase() !== "s") {
+        let num = parseFloat(entrada);
+
+        if (isNaN(num)) {
+          // si no es un número, aviso y vuelvo a pedir
+          alert("Eso no es un número, intenta de nuevo.");
+        } else {
+          valores += num + ", ";
+          if (cantidad === 0) {
+            // el primer valor es máximo y mínimo a la vez
+            maximo = num;
+            minimo = num;
+          } else {
+            if (num > maximo) {
+              maximo = num;   // encontré uno más grande
+            }
+            if (num < minimo) {
+              minimo = num;   // encontré uno más pequeño
+            }
+          }
+          cantidad++;
+        }
+
+        // Se vuelve a leer para la siguiente vuelta
+        entrada = prompt("Ingresa otro valor (o 's' para salir):");
+      }
+
+      // slice(0, -2) quita la última coma y el espacio sobrantes
+      valores = valores.slice(0, -2);
+
+      // ---------- Mostrar el resultado en pantalla ----------
+      let mensaje;
+      if (cantidad === 0) {
+        mensaje = "No se ingresó ningún valor.";
+      } else {
+        mensaje = "Valores ingresados: " + valores +
+                  ". Valor máximo: " + maximo + ". Valor mínimo: " + minimo;
+      }
+      document.getElementById("mensajePantalla").textContent = mensaje;
+    }
+  </script>
+</body>
+</html>

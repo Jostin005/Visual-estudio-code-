@@ -1,0 +1,24 @@
+<script>
+    // Algoritmo para determinar la calificación de un estudiante
+    let nota = Number(prompt("Ingrese la calificacion del estudiante:"));
+    // Evalúa la calificación ingresada y muestra la calificación correspondiente
+    switch (true) {
+        case (nota >= 19 && nota <= 20):
+            alert("La calificacion es A");
+            break;
+        case (nota >= 16 && nota < 19):
+            alert("La calificacion es B");
+            break;
+        case (nota >= 13 && nota < 16):
+            alert("La calificacion es C");
+            break;
+        case (nota >= 10 && nota < 13):
+            alert("La calificacion es D");
+            break;
+        case (nota >= 1 && nota < 10):
+            alert("La calificacion es E");
+            break;
+        default:
+            alert("ERROR nota invalida. Por favor ingrese un numero entre 1 y 20.");
+    }
+</script>
